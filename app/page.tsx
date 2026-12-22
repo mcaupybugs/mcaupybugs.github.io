@@ -21,8 +21,8 @@ export default function Home() {
   return (
     <>
       <section>
-        <h1 className="text-2xl font-semibold tracking-tight">Vishal Yadav</h1>
-        <div className="mt-6 flex flex-col gap-4 leading-relaxed">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Vishal Yadav</h1>
+        <div className="mt-6 flex max-w-2xl flex-col gap-4 leading-relaxed sm:text-lg sm:leading-relaxed">
           <p>
             I&apos;m a software engineer in Bengaluru. I spent four years at Microsoft building distributed systems for
             Azure: Container Apps, Logic Apps, and the platform that brings SaaS partners like Confluent, Elastic and
@@ -50,7 +50,7 @@ export default function Home() {
                 </div>
                 <span className="shrink-0 font-mono text-xs text-muted tabular-nums">{j.period}</span>
               </div>
-              <ul className="mt-2 flex flex-col gap-1.5 text-sm leading-relaxed text-muted">
+              <ul className="mt-2 flex flex-col gap-1.5 text-sm leading-relaxed sm:text-[15px] text-muted">
                 {j.points.map((pt) => (
                   <li key={pt} className="flex gap-2"><span aria-hidden>–</span><span>{pt}</span></li>
                 ))}

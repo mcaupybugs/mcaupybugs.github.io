@@ -18,9 +18,9 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const post = getPost(slug);
   if (!post) notFound();
   return (
-    <article>
+    <article className="max-w-2xl">
       <Link href="/blog" className="text-sm text-muted hover:text-foreground">← Blog</Link>
-      <h1 className="mt-6 text-2xl font-semibold tracking-tight">{post.title}</h1>
+      <h1 className="mt-6 text-2xl font-semibold tracking-tight sm:text-3xl">{post.title}</h1>
       <p className="mt-2 font-mono text-xs text-muted">{formatDate(post.date)}</p>
       <div className="prose mt-8" dangerouslySetInnerHTML={{ __html: post.html }} />
     </article>

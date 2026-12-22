@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body className="font-sans">
-        <div className="mx-auto max-w-xl px-6 py-12 sm:py-20">
+        <div className="mx-auto max-w-4xl px-6 py-12 sm:py-20">
           <header className="mb-14 flex items-center justify-between text-sm">
             <nav className="flex gap-5">
               {nav.map((n) => (
