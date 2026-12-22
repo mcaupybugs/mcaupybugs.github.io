@@ -71,6 +71,15 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "Voice agent",
+    year: "2026",
+    description:
+      "A voice agent that answers questions about my work, built on LiveKit. The live trial runs in your browser with prepared answers.",
+    tags: ["Voice", "LiveKit", "Python"],
+    href: "https://mcaupybugs.github.io/voice-agent/",
+    featured: true,
+  },
+  {
     name: "Trudy",
     year: "2026",
     description:
