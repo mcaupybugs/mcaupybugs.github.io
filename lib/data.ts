@@ -9,6 +9,7 @@ export const site = {
     x: "https://x.com/mcaupybugs",
     instagram: "https://www.instagram.com/mcaupybugs/",
     youtube: "https://www.youtube.com/@mcaupybugs",
+    youtubeGrinds: "https://www.youtube.com/@mcaupygrinds",
     coffee: "https://buymeacoffee.com/mcaupybugs",
     email: "mailto:mcaupybugs@gmail.com",
   },
@@ -20,6 +21,7 @@ export const socials = [
   { label: "x", href: site.links.x },
   { label: "instagram", href: site.links.instagram },
   { label: "youtube", href: site.links.youtube },
+  { label: "youtube (grinds)", href: site.links.youtubeGrinds },
   { label: "email", href: site.links.email },
   { label: "buy me a coffee", href: site.links.coffee },
 ];

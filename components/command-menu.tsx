@@ -26,6 +26,7 @@ export default function CommandMenu() {
       { label: "X", hint: "link", run: ext(site.links.x) },
       { label: "Instagram", hint: "link", run: ext(site.links.instagram) },
       { label: "YouTube", hint: "link", run: ext(site.links.youtube) },
+      { label: "YouTube (McaupyGrinds)", hint: "link", run: ext(site.links.youtubeGrinds) },
       { label: "Buy me a coffee", hint: "link", run: ext(site.links.coffee) },
       { label: "Email me", hint: "link", run: () => (window.location.href = site.links.email) },
     ];
