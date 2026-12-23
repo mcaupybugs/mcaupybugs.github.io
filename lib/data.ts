@@ -9,6 +9,7 @@ export const site = {
     x: "https://x.com/mcaupybugs",
     instagram: "https://www.instagram.com/mcaupybugs/",
     youtube: "https://www.youtube.com/@mcaupybugs",
+    coffee: "https://buymeacoffee.com/mcaupybugs",
     email: "mailto:mcaupybugs@gmail.com",
   },
 };
@@ -20,6 +21,7 @@ export const socials = [
   { label: "instagram", href: site.links.instagram },
   { label: "youtube", href: site.links.youtube },
   { label: "email", href: site.links.email },
+  { label: "buy me a coffee", href: site.links.coffee },
 ];
 
 export type Job = {
