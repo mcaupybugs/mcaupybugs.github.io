@@ -20,7 +20,7 @@ export default function CommandMenu() {
       { label: "Home", hint: "page", run: go("/") },
       { label: "Projects", hint: "page", run: go("/projects") },
       { label: "Blog", hint: "page", run: go("/blog") },
-      ...projects.filter((p) => p.href).map((p) => ({ label: p.name, hint: "project", run: ext(p.href!) })),
+      ...projects.filter((p) => p.live ?? p.code).map((p) => ({ label: p.name, hint: "project", run: ext((p.live ?? p.code)!) })),
       { label: "GitHub", hint: "link", run: ext(site.links.github) },
       { label: "LinkedIn", hint: "link", run: ext(site.links.linkedin) },
       { label: "X", hint: "link", run: ext(site.links.x) },
@@ -65,7 +65,7 @@ export default function CommandMenu() {
           setActive(0);
           setOpen(true);
         }}
-        className="rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted transition-colors hover:text-foreground"
+        className="command-key"
         aria-label="Open command menu"
       >
         ⌘K

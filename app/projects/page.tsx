@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import Header from "@/components/header";
+import Wall from "@/components/wall";
 import { projects } from "@/lib/data";
-import ProjectList from "@/components/project-list";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = { title: "Projects", description: "Everything Vishal Yadav has built, with small versions you can try." };
 
 export default function Projects() {
   return (
     <>
-      <h1 className="mb-10 text-2xl font-semibold tracking-tight sm:text-3xl">Projects</h1>
-      <ProjectList items={projects} />
+      <Header />
+      <div className="wrap inner">
+        <h1 className="title">Projects</h1>
+        <Wall items={projects} filters />
+      </div>
     </>
   );
 }

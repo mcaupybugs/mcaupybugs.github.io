@@ -16,14 +16,14 @@ export const site = {
 };
 
 export const socials = [
-  { label: "github", href: site.links.github },
-  { label: "linkedin", href: site.links.linkedin },
-  { label: "x", href: site.links.x },
-  { label: "instagram", href: site.links.instagram },
-  { label: "youtube", href: site.links.youtube },
-  { label: "youtube (grinds)", href: site.links.youtubeGrinds },
-  { label: "email", href: site.links.email },
-  { label: "buy me a coffee", href: site.links.coffee },
+  { label: "GitHub", href: site.links.github },
+  { label: "LinkedIn", href: site.links.linkedin },
+  { label: "X", href: site.links.x },
+  { label: "Instagram", href: site.links.instagram },
+  { label: "McaupyBugs on YouTube", href: site.links.youtube },
+  { label: "McaupyGrinds on YouTube", href: site.links.youtubeGrinds },
+  { label: "Email", href: site.links.email },
+  { label: "Buy me a coffee", href: site.links.coffee },
 ];
 
 export type Job = {
@@ -64,87 +64,169 @@ export const experience: Job[] = [
   },
 ];
 
+export type Kind = "AI" | "Desktop" | "Game" | "Web";
+
 export type Project = {
   name: string;
   year: string;
+  kind: Kind;
   description: string;
   tags: string[];
-  href?: string;
+  /** The project's own colours. The page wears them while the project is picked. */
+  world: { bg: string; ink: string };
+  /** A small working version, from components/toys. Without one, the name fills the tile. */
+  toy?: "tazyy" | "voice" | "lamp" | "life" | "perch" | "trudy";
+  /** What to do with the toy, in a few words. */
+  hint?: string;
+  live?: string;
+  code?: string;
+  /** Shown on the first screen. Keep it to six. */
   featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
+    name: "tazyy",
+    year: "2026",
+    kind: "Desktop",
+    description:
+      "Offline voice typing for Mac, Windows and Linux. It drops the ums and follows the corrections you say out loud.",
+    tags: ["Rust", "Tauri", "Local AI"],
+    world: { bg: "#06525c", ink: "#ffffff" },
+    toy: "tazyy",
+    hint: "Hold the key. It plays a sample, so your microphone stays off.",
+    live: "https://mcaupybugs.github.io/tazyy/",
+    code: "https://github.com/mcaupybugs/tazyy",
+    featured: true,
+  },
+  {
     name: "Voice agent",
     year: "2026",
+    kind: "AI",
     description:
-      "A voice agent that answers questions about my work, built on LiveKit. The live trial runs in your browser with prepared answers.",
+      "Answers questions about my work on a call, built on LiveKit. The live trial runs in your browser with prepared answers.",
     tags: ["Voice", "LiveKit", "Python"],
-    href: "https://mcaupybugs.github.io/voice-agent/",
-    featured: true,
-  },
-  {
-    name: "Trudy",
-    year: "2026",
-    description:
-      "A local-first memory layer for AI assistants. Extracts durable facts from your chats and serves them to tools over MCP.",
-    tags: ["MCP", "TypeScript", "Agents"],
-    href: "https://github.com/mcaupybugs/Trudy",
-    featured: true,
-  },
-  {
-    name: "Perch",
-    year: "2026",
-    description: "A pinboard for AI responses that lives in your Mac's notch.",
-    tags: ["macOS", "TypeScript"],
-    href: "https://mcaupybugs.github.io/perch-waitlist/",
-    featured: true,
-  },
-  {
-    name: "Loop Engineering",
-    year: "2026",
-    description:
-      "A watchable demo of an AI loop that builds Conway's Game of Life, gated by real test results instead of the model's opinion.",
-    tags: ["Agents", "Python"],
-    href: "https://github.com/mcaupybugs/loopengineering",
+    world: { bg: "#ff4f1f", ink: "#14171b" },
+    toy: "voice",
+    hint: "Move around it, or press it.",
+    live: "https://mcaupybugs.github.io/voice-agent/",
     featured: true,
   },
   {
     name: "Night Run",
     year: "2026",
+    kind: "Game",
     description: "An endless night-skiing game where all you can see is your headlamp. Built in Godot 4.",
-    tags: ["Game", "Godot"],
-    href: "https://mcaupybugs.github.io/nightrun/",
+    tags: ["Godot", "Android"],
+    world: { bg: "#080b1a", ink: "#ffd98a" },
+    toy: "lamp",
+    hint: "Move the headlamp.",
+    live: "https://mcaupybugs.github.io/nightrun/",
+    featured: true,
+  },
+  {
+    name: "Loop Engineering",
+    year: "2026",
+    kind: "AI",
+    description:
+      "An AI loop that builds Conway's Game of Life. The test results decide when it is finished, never the model's opinion.",
+    tags: ["Agents", "Python"],
+    world: { bg: "#f6d92f", ink: "#1b1800" },
+    toy: "life",
+    hint: "Draw some cells.",
+    code: "https://github.com/mcaupybugs/loopengineering",
+    featured: true,
+  },
+  {
+    name: "Perch",
+    year: "2026",
+    kind: "Desktop",
+    description: "A pinboard for AI answers that lives in your Mac's notch, so a good table never scrolls away.",
+    tags: ["macOS", "Windows", "TypeScript"],
+    world: { bg: "#000000", ink: "#ffffff" },
+    toy: "perch",
+    hint: "Open the notch, then sort the rows.",
+    live: "https://mcaupybugs.github.io/perch-waitlist/",
+    code: "https://github.com/mcaupybugs/perch",
+    featured: true,
+  },
+  {
+    name: "Trudy",
+    year: "2026",
+    kind: "AI",
+    description:
+      "A local-first memory layer for AI assistants. It pulls lasting facts from your chats and serves them to tools over MCP.",
+    tags: ["MCP", "TypeScript"],
+    world: { bg: "#99f6e4", ink: "#0b3b45" },
+    toy: "trudy",
+    hint: "Pick what it remembers and watch the answer change.",
+    code: "https://github.com/mcaupybugs/Trudy",
     featured: true,
   },
   {
     name: "EduAgent",
     year: "2026",
-    description:
-      "Generates full courses with chapters, sections and companion code projects from a single topic.",
+    kind: "AI",
+    description: "Generates full courses with chapters, sections and companion code projects from a single topic.",
     tags: ["LLM", "Python"],
-    href: "https://github.com/mcaupybugs/EduAgent",
+    world: { bg: "#2b3fe0", ink: "#ffffff" },
+    code: "https://github.com/mcaupybugs/EduAgent",
   },
   {
-    name: "LLM Inference Server",
+    name: "Inference Server",
     year: "2026",
-    description: "A from-scratch inference server with streaming over REST and gRPC, written to learn how serving works.",
+    kind: "AI",
+    description: "An LLM server written from scratch, streaming over REST and gRPC, to learn how serving works.",
     tags: ["Python", "gRPC"],
-    href: "https://github.com/mcaupybugs/InferenceServer",
+    world: { bg: "#d9cdf7", ink: "#24124d" },
+    code: "https://github.com/mcaupybugs/InferenceServer",
   },
   {
-    name: "Job search Claude skill",
+    name: "Job search skill",
     year: "2026",
-    description:
-      "A Claude skill that searches job boards, scores fit, and tailors a resume and cover letter for each role.",
+    kind: "AI",
+    description: "A Claude skill that searches job boards, scores fit, and tailors a resume and cover letter for each role.",
     tags: ["Claude", "Skills"],
-    href: "https://github.com/mcaupybugs/claude-job-apply-skill-moli",
+    world: { bg: "#0d5f3a", ink: "#e9fff3" },
+    code: "https://github.com/mcaupybugs/claude-job-apply-skill-moli",
   },
   {
-    name: "AI code review agent",
+    name: "Code review agent",
     year: "2025",
+    kind: "AI",
     description:
-      "Multi-agent LangGraph reviewer with security, performance and testing agents plus a reflection pass. Runs on AKS.",
+      "A LangGraph reviewer with security, performance and testing agents plus a reflection pass. Runs on AKS.",
     tags: ["LangGraph", "RAG", "Kubernetes"],
+    world: { bg: "#ffd3df", ink: "#5a0a26" },
   },
+  {
+    name: "Minimal n8n",
+    year: "2025",
+    kind: "Web",
+    description: "A small workflow builder in the style of n8n: drag nodes, connect them and watch the run.",
+    tags: ["Next.js", "React Flow"],
+    world: { bg: "#c9ea6e", ink: "#1d2a00" },
+    code: "https://github.com/mcaupybugs/minimal-n8n",
+  },
+  {
+    name: "AI Fiesta clone",
+    year: "2025",
+    kind: "Web",
+    description: "One chat window for ChatGPT, Claude, Gemini, Perplexity and DeepSeek.",
+    tags: ["React", "TypeScript"],
+    world: { bg: "#5b1a78", ink: "#ffe9ff" },
+    code: "https://github.com/mcaupybugs/AIFiestaCloneYT",
+  },
+];
+
+/** McaupyGrinds videos on the home page. The first one starts in the big player. Thumbnails: public/videos/<id>.jpg */
+export const videos = [
+  { id: "NGYnhJzbBfc", title: "I Built Cursor From Scratch" },
+  { id: "rGuckUlfHGo", title: "I Built My Own GPT From Scratch (It Writes Hindi)" },
+  { id: "4eDGUVm3bvI", title: "GPT-4 vs My Own Tokenizer: Why AI Charges Hindi Extra" },
+  { id: "YCeCDCFdFkQ", title: "I Built Conway's Game of Life Using Loop Engineering" },
+  { id: "_enVU9pvzoc", title: "Design a Scalable Notification System" },
+  { id: "_gvnWc0etoc", title: "How I Would Design Google Maps in a System Design Interview" },
+  { id: "1vP59PnOwIY", title: "How to Design a Monitoring & Alerting System" },
+  { id: "BoOc7xULN-4", title: "This Tool Gives Your AI Coding Assistant Memory" },
 ];

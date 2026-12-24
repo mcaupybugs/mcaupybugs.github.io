@@ -1,53 +1,40 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
+import { Archivo, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { site, socials } from "@/lib/data";
-import CommandMenu from "@/components/command-menu";
+import { projects, site, socials } from "@/lib/data";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+// The width axis lets a project's name stretch when it is picked.
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
+const description = "Vishal Yadav builds AI agents, desktop apps and games. Try them on the page.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s | ${site.name}` },
-  description: "Software engineer building AI agents that hold up in production.",
+  description,
+  openGraph: { title: site.name, description, url: site.url, images: ["/share.jpg"], type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
-const nav = [
-  { href: "/", label: "home" },
-  { href: "/projects", label: "projects" },
-  { href: "/blog", label: "blog" },
-];
+const first = { "--world-bg": projects[0].world.bg, "--world-ink": projects[0].world.ink } as React.CSSProperties;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" className={`${archivo.variable} ${geistMono.variable} antialiased`} style={first} suppressHydrationWarning>
       <body className="font-sans">
-        <div className="mx-auto max-w-4xl px-6 py-12 sm:py-20">
-          <header className="mb-14 flex items-center justify-between text-sm">
-            <nav className="flex gap-5">
-              {nav.map((n) => (
-                <Link key={n.href} href={n.href} className="text-muted transition-colors hover:text-foreground">
-                  {n.label}
-                </Link>
+        <main>{children}</main>
+        <footer className="site-footer">
+          <div className="wrap">
+            <h2>Have something you want built?</h2>
+            <a className="footer-mail" href={site.links.email}>{site.links.email.replace("mailto:", "")}</a>
+            <ul>
+              {socials.filter((social) => social.label !== "Email").map((social) => (
+                <li key={social.label}><a href={social.href} target="_blank" rel="noreferrer">{social.label}</a></li>
               ))}
-            </nav>
-            <CommandMenu />
-          </header>
-          <main>{children}</main>
-          <footer className="mt-20 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                {...(s.label === "email" ? {} : { target: "_blank", rel: "noreferrer" })}
-                className="hover:text-foreground"
-              >
-                {s.label}
-              </a>
-            ))}
-          </footer>
-        </div>
+            </ul>
+          </div>
+        </footer>
       </body>
     </html>
   );

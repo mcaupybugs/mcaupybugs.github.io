@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Header from "@/components/header";
 import { notFound } from "next/navigation";
 import { formatDate, getPost, getPosts } from "@/lib/posts";
 
@@ -18,11 +19,14 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const post = getPost(slug);
   if (!post) notFound();
   return (
-    <article className="max-w-2xl">
-      <Link href="/blog" className="text-sm text-muted hover:text-foreground">← Blog</Link>
-      <h1 className="mt-6 text-2xl font-semibold tracking-tight sm:text-3xl">{post.title}</h1>
-      <p className="mt-2 font-mono text-xs text-muted">{formatDate(post.date)}</p>
-      <div className="prose mt-8" dangerouslySetInnerHTML={{ __html: post.html }} />
-    </article>
+    <>
+      <Header />
+      <article className="wrap inner post">
+        <Link className="more" href="/blog">All posts</Link>
+        <h1 className="title">{post.title}</h1>
+        <p className="post-date">{formatDate(post.date)}</p>
+        <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+      </article>
+    </>
   );
 }
