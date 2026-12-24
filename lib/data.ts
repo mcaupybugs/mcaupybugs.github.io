@@ -75,12 +75,12 @@ export type Project = {
   /** The project's own colours. The page wears them while the project is picked. */
   world: { bg: string; ink: string };
   /** A small working version, from components/toys. Without one, the name fills the tile. */
-  toy?: "tazyy" | "voice" | "lamp" | "life" | "perch" | "trudy";
+  toy?: "tazyy" | "thatclip" | "voice" | "lamp" | "life" | "perch" | "trudy";
   /** What to do with the toy, in a few words. */
   hint?: string;
   live?: string;
   code?: string;
-  /** Shown on the first screen. Keep it to six. */
+  /** Shown on the first screen. Keep it to seven. */
   featured?: boolean;
 };
 
@@ -97,6 +97,20 @@ export const projects: Project[] = [
     hint: "Hold the key. It plays a sample, so your microphone stays off.",
     live: "https://mcaupybugs.github.io/tazyy/",
     code: "https://github.com/mcaupybugs/tazyy",
+    featured: true,
+  },
+  {
+    name: "ThatClip",
+    year: "2026",
+    kind: "Desktop",
+    description:
+      "Describe a moment and it opens the right video at the right second. The search runs on your own computer.",
+    tags: ["Rust", "Tauri", "Local AI"],
+    world: { bg: "#191919", ink: "#ffffff" },
+    toy: "thatclip",
+    hint: "Pick a search. These are my own clips.",
+    live: "https://mcaupybugs.github.io/ThatClip/",
+    code: "https://github.com/mcaupybugs/ThatClip",
     featured: true,
   },
   {
