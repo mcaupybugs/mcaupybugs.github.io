@@ -6,10 +6,11 @@ import Tazyy from "./tazyy";
 import ThatClip from "./thatclip";
 import Trudy from "./trudy";
 import Voice from "./voice";
+import Wherezit from "./wherezit";
 
 export type ToyProps = { active: boolean; ink: string };
 
-const toys = { tazyy: Tazyy, thatclip: ThatClip, voice: Voice, lamp: Lamp, life: Life, perch: Perch, trudy: Trudy };
+const toys = { tazyy: Tazyy, thatclip: ThatClip, wherezit: Wherezit, voice: Voice, lamp: Lamp, life: Life, perch: Perch, trudy: Trudy };
 
 export default function Toy({ project, active }: { project: Project; active: boolean }) {
   if (!project.toy) return null;

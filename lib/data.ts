@@ -75,12 +75,12 @@ export type Project = {
   /** The project's own colours. The page wears them while the project is picked. */
   world: { bg: string; ink: string };
   /** A small working version, from components/toys. Without one, the name fills the tile. */
-  toy?: "tazyy" | "thatclip" | "voice" | "lamp" | "life" | "perch" | "trudy";
+  toy?: "tazyy" | "thatclip" | "wherezit" | "voice" | "lamp" | "life" | "perch" | "trudy";
   /** What to do with the toy, in a few words. */
   hint?: string;
   live?: string;
   code?: string;
-  /** Shown on the first screen. Keep it to seven. */
+  /** Shown on the first screen. Keep it to eight. */
   featured?: boolean;
 };
 
@@ -111,6 +111,20 @@ export const projects: Project[] = [
     hint: "Pick a search. These are my own clips.",
     live: "https://mcaupybugs.github.io/ThatClip/",
     code: "https://github.com/mcaupybugs/ThatClip",
+    featured: true,
+  },
+  {
+    name: "Wherezit",
+    year: "2026",
+    kind: "Desktop",
+    description:
+      "Ask out loud how to do something in any Mac app, and an arrow lands on the button. It runs on your own Mac.",
+    tags: ["Rust", "macOS", "Local AI"],
+    world: { bg: "#e4e9f0", ink: "#17181a" },
+    toy: "wherezit",
+    hint: "Click where the arrow points.",
+    live: "https://mcaupybugs.github.io/wherezit/",
+    code: "https://github.com/mcaupybugs/wherezit",
     featured: true,
   },
   {

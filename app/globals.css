@@ -68,7 +68,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 .stage-text > * { pointer-events: auto; }
 .stage h1 { max-width: 25ch; margin-top: 1.6vh; font-size: clamp(19px, 2.6vh, 25px); font-weight: 450; line-height: 1.32; letter-spacing: -.01em; text-wrap: pretty; }
 .stage-names { display: grid; justify-items: start; margin-block: auto; padding-block: 14px; }
-.stage-names button { font-size: min(6.35vh, 4.5vw); font-weight: 620; font-stretch: 64%; line-height: 1.06; letter-spacing: -.02em; white-space: nowrap; text-align: left; opacity: .58; transition: font-stretch .4s cubic-bezier(.2, .8, .2, 1), opacity .25s; }
+.stage-names button { font-size: min(5.55vh, 4.5vw); font-weight: 620; font-stretch: 64%; line-height: 1.06; letter-spacing: -.02em; white-space: nowrap; text-align: left; opacity: .58; transition: font-stretch .4s cubic-bezier(.2, .8, .2, 1), opacity .25s; }
 .stage-names button:hover { opacity: .85; }
 .stage-names button[aria-selected="true"] { font-stretch: 112%; opacity: 1; }
 .stage-about { max-width: 46ch; min-height: 116px; font-size: 16px; line-height: 1.5; }
@@ -121,6 +121,18 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 .clip-picks { display: flex; flex-wrap: wrap; gap: 8px; }
 .clip-picks button { padding: 9px 17px; border: 1.5px solid #666; border-radius: 99px; font-size: 16px; font-weight: 550; transition: background-color .15s, color .15s; }
 .clip-picks button:hover { border-color: #fff; } .clip-picks button[aria-pressed="true"] { border-color: #fff; background: #fff; color: #191919; }
+
+.where { display: grid; align-content: center; justify-items: start; gap: 3cqh; height: 100%; padding: 0 clamp(20px, 8cqw, 72px) 0 8cqw; }
+.where-words { font-size: min(5.4cqw, 6cqh); font-weight: 480; line-height: 1.2; letter-spacing: -.025em; }
+.where-window { position: relative; width: min(100%, 740px, 74cqh); aspect-ratio: 740 / 625; border-radius: 11px; box-shadow: 0 18px 44px -16px rgb(0 0 0 / .5); container-type: inline-size; }
+.where-window img { display: block; width: 100%; height: 100%; border-radius: inherit; }
+.where-window svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.where-window :is(path, rect) { stroke-dasharray: 1; animation: draw .45s ease-out backwards; } @keyframes draw { from { stroke-dashoffset: 1; } }
+.where-window span { position: absolute; translate: -50% 0; padding: 7px 13px; border-radius: 10px; background: #fff; color: #17181a; font-size: max(12px, 2.1cqw); font-weight: 600; line-height: 1.3; white-space: nowrap; box-shadow: 0 3px 14px rgb(0 0 0 / .4); pointer-events: none; }
+.where-window button { position: absolute; }
+.where-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.where-picks button { padding: 9px 17px; border: 1.5px solid #8b919b; border-radius: 99px; font-size: 16px; font-weight: 550; transition: background-color .15s, color .15s; }
+.where-picks button:hover { border-color: #17181a; } .where-picks button[aria-pressed="true"] { border-color: #17181a; background: #17181a; color: #fff; }
 
 .perch { position: relative; height: 100%; display: grid; place-items: center; padding: 0 5cqw; background: radial-gradient(ellipse at 60% 45%, #26233f, transparent 68%); }
 .perch-notch { position: absolute; top: 0; left: 50%; display: flex; align-items: center; justify-content: center; gap: 10px; width: 214px; height: 60px; translate: -50% 0; border: 1px solid #333; border-top: 0; border-radius: 0 0 20px 20px; background: #000; font-size: 14px; font-weight: 550; transition: height .2s; }
@@ -230,6 +242,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   .tazyy-line { font-size: min(8.4cqw, 11cqh); } .tazyy-key { width: 84px; height: 84px; }
   .trudy-answer { font-size: min(5.6cqw, 7cqh); } .trudy legend { margin-bottom: 8px; } .trudy fieldset button { padding: 8px 14px; font-size: 15px; } .trudy { gap: 3cqh; }
   .clip { padding-inline: clamp(20px, 5vw, 72px); } .clip-strips { height: 44cqh; } .clip-picks button { padding: 8px 13px; font-size: 15px; }
+  .where { padding-inline: clamp(20px, 5vw, 72px); gap: 3cqh; } .where-window { width: min(100%, 78cqh); } .where-picks { flex-wrap: nowrap; gap: 6px; } .where-picks button { padding: 8px 11px; font-size: 14px; white-space: nowrap; }
   .perch :is(th, td) { padding: .5em .6em; } .perch { padding-top: 56px; } .perch-notch { height: 48px; } .perch-notch:hover { height: 52px; }
   .stage :is(.tazyy-tab, .perch-notch) { left: 50%; }
   .work { grid-template-columns: 1fr; }
